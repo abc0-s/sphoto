@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SERVICE｜サービス紹介</title>
+    <style>
+    /* ========================================
+       ベーススタイル
+    ======================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      color: #222;
+      background-color: #fcfcfc;
+      line-height: 1.8;
+      letter-spacing: 0.05em;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ========================================
+       全ページ共通：左上SVGロゴ ＆ 右上ナビ
+    ======================================== */
+    .logo-box {
+      position: fixed;
+      top: 40px;
+      left: 40px;
+      width: 180px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      z-index: 100;
+      transition: background-color 0.3s, opacity 0.3s;
+    }
+
+    .logo-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .nav-menu {
+      position: fixed;
+      top: 40px;
+      right: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 100;
+    }
+
+    .nav-item {
+      width: 180px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #555353;
+      font-size: 22px;
+      text-decoration: none;
+      transition: background-color 0.3s, opacity 0.3s;
+    }
+
+    .nav-item:hover,
+    .logo-box:hover {
+      background-color: #cac8c8;
+      opacity: 0.9;
+    }
+
+    /* ========================================
+       メインコンテンツ（サービス一覧）
+    ======================================== */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 160px 260px 100px 260px;
+    }
+
+    .page-header {
+      margin-bottom: 64px;
+      text-align: center;
+    }
+    .page-title {
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+    }
+    .page-subtitle {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* 3つのサービスリスト */
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+    }
+
+    .service-item {
+      display: flex;
+      gap: 48px;
+      align-items: center;
+      padding-bottom: 72px;
+      border-bottom: 1px solid #eaeaea;
+    }
+    .service-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* 画像エリア */
+    .service-image {
+      flex: 1.6;
+      aspect-ratio: 4 / 3;
+      background-color: #eaeaea;
+      overflow: hidden;
+    }
+    .service-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* テキストエリア */
+    .service-body {
+      flex: 1;
+      text-align: center;
+    }
+    .service-num {
+      font-size: 13px;
+      color: #888;
+      letter-spacing: 0.15em;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .service-title {
+      font-size: 25px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .service-desc {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 24px;
+    }
+    .service-link {
+      display: inline-block;
+      font-size: 13px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #222;
+      transition: opacity 0.2s;
+    }
+    .service-link:hover {
+      opacity: 0.6;
+    }
+
+    /* ========================================
+       全ページ共通：フッター（中央揃え）
+    ======================================== */
+    .site-footer {
+      text-align: center;
+      padding: 80px 20px;
+      border-top: 1px solid #e0dcd8;
+      font-size: 14px;
+      line-height: 2.2;
+      letter-spacing: 0.08em;
+      color: #4a4a4a;
+    }
+
+    .footer-shop-name {
+      font-size: 18px;
+      margin-bottom: 12px;
+      letter-spacing: 0.12em;
+    }
+
+    .footer-shop-name span {
+      font-size: 13px;
+      margin-left: 8px;
+    }
+
+    .footer-contact-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: #4a4a4a;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: opacity 0.3s;
+    }
+
+    .footer-contact-link:hover {
+      opacity: 0.6;
+    }
+
+    /* SNSリンクエリア */
+    .footer-sns {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .footer-sns a {
+       display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+ .footer-sns svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .footer-sns a:hover {
+      opacity: 0.6;
+    }
+
+    /* ========================================
+   フッター内：YouTube映像サムネイル枠 ＆ SNS
+======================================== */
+.footer-media-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.footer-youtube-box {
+  width: 280px; /* フッターで見やすいサムネイルサイズ */
+  max-width: 90%;
+  background-color: #ffffff;
+  border: 1px solid #e0dcd8;
+  padding: 10px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.footer-youtube-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.footer-youtube-frame video,
+.footer-youtube-frame iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.footer-youtube-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #555353;
+  letter-spacing: 0.05em;
+}
+
+.footer-youtube-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: #333;
+}
+
+.footer-youtube-badge svg {
+  width: 16px;
+  height: 16px;
+  fill: #ff0000;
+}
+
+/* 既存のSNSリンク（X・Instagram） */
+.footer-sns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+}
+
+.footer-sns a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.footer-sns a:hover {
+  opacity: 0.6;
+}
+
+.footer-sns svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+
+    /* ========================================
+       レスポンシブ対応（タブレット・スマホ）
+    ======================================== */
+    @media (max-width: 1024px) {
+      .container {
+        padding: 120px 24px 80px;
+      }
+      .logo-box {
+        top: 20px;
+        left: 20px;
+        width: 120px;
+        padding: 6px;
+      }
+      .nav-menu {
+        top: 20px;
+        right: 20px;
+        flex-direction: row;
+        gap: 10px;
+      }
+      .nav-item {
+        width: auto;
+        height: 45px;
+        padding: 0 12px;
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .service-item {
+        flex-direction: column;
+        gap: 24px;
+        padding-bottom: 48px;
+      }
+      .service-image {
+        width: 100%;
+      }
+      .service-list {
+        gap: 48px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- 左上のSVGロゴ -->
+  <a href="top.html" class="logo-box" aria-label="鈴木写真機店">
+    <svg viewBox="0 0 260 175" width="180" height="121" xmlns="http://w3.org">
+      <g transform="translate(130, 52)" fill="none" stroke="#333333" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="0" cy="0" r="38" />
+        <circle cx="0" cy="0" r="32" />
+        <line x1="-11" y1="-30" x2="18" y2="-13" />
+        <line x1="21" y1="-24" x2="18" y2="10" />
+        <line x1="32" y1="6" x2="0" y2="22" />
+        <line x1="11" y1="30" x2="-18" y2="13" />
+        <line x1="-21" y1="24" x2="-18" y2="-10" />
+        <line x1="-32" y1="-6" x2="0" y2="-22" />
+      </g>
+      <text x="130" y="132" text-anchor="middle" fill="#333333" font-family="'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif" font-size="25" font-weight="600" letter-spacing="4">
+        鈴木写真機店
+      </text>
+      <text x="130" y="156" text-anchor="middle" fill="#555555" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="500" letter-spacing="3.5">
+        SUZUKI CAMERA
+      </text>
+    </svg>
+  </a>
+
+  <!-- 右上のナビゲーション -->
+  <nav class="nav-menu">
+    <a href="about.html" class="nav-item">ABOUT</a>
+    <a href="service.html" class="nav-item">SERVICE</a>
+    <a href="contact.html" class="nav-item">CONTACT</a>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="container">
+    <header class="page-header">
+      <h1 class="page-title">SERVICE</h1>
+      <p class="page-subtitle">私たちが提供する3つのサービス</p>
+    </header>
+
+    <div class="service-list">
+
+      <!-- サービス 01 -->
+      <article class="service-item">
+        <div class="service-image">
+          <img src="service1.jpg" alt="サービス01の画像">
+        </div>
+        <div class="service-body">
+          <span class="service-num">01</span>
+          <h2 class="service-title">写真撮影</h2>
+          <p class="service-desc">
+            日常の何気ない表情から、人生の節目を彩る記念日の一枚まで、その人らしい自然な空気感を大切に撮影します。スタジオ撮影はもちろん、思い出の場所への出張撮影にも対応。カメラの前で緊張してしまう方や、かしこまりすぎない等身大の写真を残したい方におすすめです。
+          </p>
+          <a href="contact.html" class="service-link">お問い合わせはこちら &rarr;</a>
+        </div>
+      </article>
+
+      <!-- サービス 02 -->
+      <article class="service-item">
+        <div class="service-image">
+          <img src="service2.jpg" alt="サービス02の画像">
+        </div>
+        <div class="service-body">
+          <span class="service-num">02</span>
+          <h2 class="service-title">映像制作</h2>
+          <p class="service-desc">
+            声のトーンや仕草、その場の空気の流れまで、写真だけでは残しきれない「生きた時間」を映画のような美しい映像に閉じ込めます。企画から撮影・編集まで一貫して丁寧に対応。ご家族の記録ムービーや店舗・ブランドの魅力を伝えるプロモーション映像を作りたい方におすすめです。
+          </p>
+          <a href="contact.html" class="service-link">お問い合わせはこちら &rarr;</a>
+        </div>
+      </article>
+
+      <!-- サービス 03 -->
+      <article class="service-item">
+        <div class="service-image">
+          <img src="service3.jpg" alt="サービス03の画像">
+        </div>
+        <div class="service-body">
+          <span class="service-num">03</span>
+          <h2 class="service-title">アルバム制作</h2>
+          <p class="service-desc">
+            撮影した大切な写真を厳選し、手触りや紙質にこだわった一冊のフォトアルバムへと仕立てます。色あせにくい高品質な印刷と、物語が伝わる洗練されたレイアウトが強み。データをスマホやPCに眠らせず、いつでも手にとって見返せる「一生モノの形」として残したい方に最適です。
+          </p>
+          <a href="contact.html" class="service-link">お問い合わせはこちら &rarr;</a>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- ========================================
+       フッター（YouTube・X・Instagramリンク付き）
+  ======================================== -->
+   <footer class="site-footer">
+    <p class="footer-shop-name">鈴木写真機店<span>since 2000</span></p>
+    <p>〒000-0000 〇〇県〇〇市〇〇町1-1-1</p>
+    <p>月〜金 9:00 - 18:00 / 土・祝 9:00 - 18:00（日曜・第一土曜定休）</p>
+    <a href="contact.html" class="footer-contact-link">お問い合わせはこちら &rarr;</a>
+
+    <!-- YouTubeサムネイル動画枠 ＋ X・Instagram -->
+    <div class="footer-media-area">
+           <!-- クリックすると指定のYouTube動画へ飛ぶサムネイル枠 -->
+      <a href="https://www.youtube.com/watch?v=n4ZEz49JiAo" target="_blank" rel="noopener noreferrer" class="footer-youtube-box">
+        <div class="footer-youtube-frame">
+          <!-- YouTubeのサムネイル画像を自動取得して表示 -->
+          <img src="https://youtube.com" alt="CAFE BAR in nakanosakaue 映像サムネイル">
+          <!-- 中央の再生アイコン（YouTube風） -->
+          <span class="play-icon" aria-hidden="true">▶</span>
+        </div>
+        <div class="footer-youtube-caption">
+          <span class="footer-youtube-badge">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            YouTube
+          </span>
+          <span>CAFE BAR in nakanosakaue</span>
+        </div>
+      </a>
+
+
+      <div class="footer-sns">
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>X</span>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body>
+</html>
+
+</html>

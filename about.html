@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABOUT｜会社紹介</title>
+  <style>
+    /* ========================================
+       基本設定
+    ======================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f6f4f2;
+      color: #4a4a4a;
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 2.0;
+      overflow-x: hidden;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* ========================================
+       左上ロゴ ＆ 右上固定ナビ（他ページと完全統一）
+    ======================================== */
+    .logo-box {
+      position: fixed;
+      top: 40px;
+      left: 40px;
+      width: 180px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      z-index: 100;
+      transition: background-color 0.3s, opacity 0.3s;
+    }
+
+    .logo-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-nav {
+      position: fixed;
+      top: 40px;
+      right: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 100;
+    }
+
+    .hero-nav a {
+      width: 180px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #555353;
+      font-size: 22px;
+      text-decoration: none;
+      transition: background-color 0.3s, opacity 0.3s;
+    }
+
+    /* カーソルを合わせたとき（ホバー）の色変化 */
+    .logo-box:hover,
+    .hero-nav a:hover {
+      background-color: #cac8c8;
+      opacity: 0.9;
+    }
+
+    /* ========================================
+       上段：ファーストビュー（2カラム構成）
+    ======================================== */
+    .hero-section {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 0px 20px 80px;
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-left {
+      width: 45%;
+      padding-top: 120px;
+      padding-left: 80px;
+    }
+
+    .hero-left-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 50px;
+    }
+
+    .hero-sub-photo {
+      width: 80%;
+    }
+
+    .hero-sub-text {
+      width: 100%;
+      font-size: 18px;
+      line-height: 1.8;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-lead-title {
+      font-size: 25px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .hero-right {
+      width: 50%;
+    }
+
+    .hero-main-photo-wrap {
+      width: 80%;
+      margin-bottom: 40px;
+      overflow: hidden;
+    }
+
+    .hero-main-photo-wrap img {
+      height: auto;
+      display: block;
+      animation: photoFocusAndZoom 12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes photoFocusAndZoom {
+      0% {
+        opacity: 0;
+        filter: blur(14px);
+        transform: scale(1.0);
+      }
+      18% {
+        opacity: 1;
+        filter: blur(0px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1.18);
+      }
+    }
+
+    .hero-right-text {
+      font-size: 15px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ========================================
+       中段：10枚の写真が横に自動でスクロール
+    ======================================== */
+    .slider-section {
+      width: 100%;
+      overflow: hidden;
+      padding: 20px 0 100px;
+    }
+
+    .slider-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      animation: scrollLeft 25s linear infinite;
+    }
+
+    .slide-item {
+      height: 500px;
+      flex-shrink: 0;
+    }
+
+    .slide-item img {
+      height: 100%;
+      width: auto;
+    }
+
+    @keyframes scrollLeft {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ========================================
+       下段：中央コピー①固定 ＋ 両脇スクロール
+    ======================================== */
+    .parallax-section {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 40px 0 160px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .side-column {
+      width: 28%;
+      display: flex;
+      flex-direction: column;
+      gap: 140px;
+    }
+
+    .side-column.right-col {
+      padding-top: 120px;
+    }
+
+    .side-photo {
+      width: 100%;
+      /* aspect-ratio: 3 / 4;
+        overflow: hidden; 枠からはみ出た部分を綺麗にカット */
+    }
+
+ /* ★これを追加して、すべての写真の縦横比（高さ）を枠に揃える */
+    .side-photo img {
+      width: 100%;
+      height: auto;
+      /* object-fit: cover; */
+      display: block;
+    }
+
+    .sticky-center {
+      width: 36%;
+      position: sticky;
+      top: 26vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .copy-contact-link {
+      display: inline-block;
+      margin-top: 28px;
+      font-size: 15px;
+      color: #4a4a4a;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      letter-spacing: 0.1em;
+      transition: opacity 0.3s;
+    }
+
+    .copy-contact-link:hover {
+      opacity: 0.6;
+    }
+
+    .sticky-center h2 {
+      font-size: 25px;
+      font-weight: normal;
+      margin-bottom: 16px;
+      letter-spacing: 0.15em;
+    }
+
+    .sticky-center p {
+      font-size: 18px;
+      line-height: 2.1;
+      letter-spacing: 0.08em;
+    }
+
+    /* ========================================
+       全ページ共通：フッター（中央揃え）
+    ======================================== */
+    .site-footer {
+      text-align: center;
+      padding: 80px 20px;
+      border-top: 1px solid #e0dcd8;
+      font-size: 14px;
+      line-height: 2.2;
+      letter-spacing: 0.08em;
+      color: #4a4a4a;
+    }
+
+    .footer-shop-name {
+      font-size: 18px;
+      margin-bottom: 12px;
+      letter-spacing: 0.12em;
+    }
+
+    .footer-shop-name span {
+      font-size: 13px;
+      margin-left: 8px;
+    }
+
+    .footer-contact-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: #4a4a4a;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: opacity 0.3s;
+    }
+
+    .footer-contact-link:hover {
+      opacity: 0.6;
+    }
+
+    /* SNSリンクエリア */
+    .footer-sns {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .footer-sns a {
+       display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+ .footer-sns svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .footer-sns a:hover {
+      opacity: 0.6;
+    }
+
+    /* ========================================
+   フッター内：YouTube映像サムネイル枠 ＆ SNS
+======================================== */
+.footer-media-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.footer-youtube-box {
+  width: 280px; /* フッターで見やすいサムネイルサイズ */
+  max-width: 90%;
+  background-color: #ffffff;
+  border: 1px solid #e0dcd8;
+  padding: 10px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.footer-youtube-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.footer-youtube-frame video,
+.footer-youtube-frame iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.footer-youtube-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #555353;
+  letter-spacing: 0.05em;
+}
+
+.footer-youtube-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: #333;
+}
+
+.footer-youtube-badge svg {
+  width: 16px;
+  height: 16px;
+  fill: #ff0000;
+}
+
+/* 既存のSNSリンク（X・Instagram） */
+.footer-sns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+}
+
+.footer-sns a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.footer-sns a:hover {
+  opacity: 0.6;
+}
+
+.footer-sns svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+
+    /* ========================================
+       スマホ表示の調整
+    ======================================== */
+    @media (max-width: 768px) {
+      .logo-box {
+        top: 20px;
+        left: 20px;
+        width: 120px;
+        padding: 6px;
+      }
+      .hero-nav {
+        top: 20px;
+        right: 20px;
+        gap: 8px;
+      }
+      .hero-nav a {
+        width: 110px;
+        height: 36px;
+        font-size: 13px;
+      }
+      .hero-lead-title {
+        font-size: 22px;
+      }
+      .hero-section {
+        flex-direction: column;
+        padding-top: 100px;
+      }
+      .hero-left, .hero-right {
+        width: 100%;
+        padding-left: 0;
+        padding-top: 20px;
+      }
+      .slide-item {
+        height: 150px;
+      }
+      .parallax-section {
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 80px;
+      }
+      .sticky-center {
+        position: static;
+        width: 90%;
+        order: -1;
+        margin-bottom: 40px;
+      }
+      .side-column {
+        width: 85%;
+        gap: 40px;
+      }
+      .side-column.right-col {
+        padding-top: 40px;
+      }
+    }
+
+ /* ========================================
+       下段写真：スクロールでふわっと浮かび上がる動き
+    ======================================== */
+    .side-photo {
+      width: 100%;
+      opacity: 0;
+      transform: translateY(40px); /* 最初は少し下に下げて透明にしておく */
+      transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 画面に入ったときに付与されるクラス */
+    .side-photo.is-visible {
+      opacity: 1;
+      transform: translateY(0);    /* 元の位置へふわっと浮き上がる */
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- 左上のSVGロゴ -->
+  <a href="top.html" class="logo-box" aria-label="鈴木写真機店">
+    <svg viewBox="0 0 260 175" width="180" height="121" xmlns="http://w3.org">
+      <g transform="translate(130, 52)" fill="none" stroke="#333333" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="0" cy="0" r="38" />
+        <circle cx="0" cy="0" r="32" />
+        <line x1="-11" y1="-30" x2="18" y2="-13" />
+        <line x1="21" y1="-24" x2="18" y2="10" />
+        <line x1="32" y1="6" x2="0" y2="22" />
+        <line x1="11" y1="30" x2="-18" y2="13" />
+        <line x1="-21" y1="24" x2="-18" y2="-10" />
+        <line x1="-32" y1="-6" x2="0" y2="-22" />
+      </g>
+      <text x="130" y="132" text-anchor="middle" fill="#333333" font-family="'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif" font-size="25" font-weight="600" letter-spacing="4">
+        鈴木写真機店
+      </text>
+      <text x="130" y="156" text-anchor="middle" fill="#555555" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="500" letter-spacing="3.5">
+        SUZUKI CAMERA
+      </text>
+    </svg>
+  </a>
+
+  <!-- 右上のナビ3個（スクロールしてもずっと画面右上に固定） -->
+  <nav class="hero-nav">
+    <a href="about.html">ABOUT</a>
+    <a href="service.html">SERVICE</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+
+  <!-- ========================================
+       上段：ファーストビュー
+  ======================================== -->
+  <section class="hero-section" id="about">
+    <!-- 左カラム -->
+    <div class="hero-left">
+      <div class="hero-left-content">
+        <div class="hero-sub-photo">
+          <img src="photo1.jpg" alt="サブ写真">
+        </div>
+        <div class="hero-sub-text">
+          <span class="hero-lead-title">
+          最高の写真をあなたへ。</span><br>
+          <br>
+          今、街の写真屋に求められている役割は何だろう。<br>
+          悩み抜いた末に私たちが辿り着いた答えは、<br>
+          最新鋭の機材でも、特別な演出でもなく、<br>
+          いつも暮らしのそばにある「安心感」でした。<br>
+          <br>
+          期待を超える技術と、心が通う場所づくり。<br>
+          日常を「形」にして残していくことの大切さ。<br>
+          ……と熱く語りましたが、<br>
+          まずは証明写真1枚からでも大歓迎です。<br>
+          <a href="contact.html" class="copy-contact-link">お問い合わせはこちら &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右カラム -->
+    <div class="hero-right">
+      <div class="hero-main-photo-wrap">
+        <img src="photo2.jpg" alt="メイン写真">
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       中段：10枚の写真が横に自動でスクロール
+  ======================================== -->
+  <section class="slider-section">
+    <div class="slider-track">
+      <!-- 1セット目 -->
+      <div class="slide-item"><img src="photo3.jpg" alt="ギャラリー1"></div>
+      <div class="slide-item"><img src="photo4.jpg" alt="ギャラリー2"></div>
+      <div class="slide-item"><img src="photo5.jpg" alt="ギャラリー3"></div>
+      <div class="slide-item"><img src="photo6.jpg" alt="ギャラリー4"></div>
+      <div class="slide-item"><img src="photo7.jpg" alt="ギャラリー5"></div>
+      <div class="slide-item"><img src="photo8.jpg" alt="ギャラリー6"></div>
+      <div class="slide-item"><img src="photo9.jpg" alt="ギャラリー7"></div>
+      <div class="slide-item"><img src="photo10.jpg" alt="ギャラリー8"></div>
+      <div class="slide-item"><img src="photo11.jpg" alt="ギャラリー9"></div>
+      <div class="slide-item"><img src="photo12.jpg" alt="ギャラリー10"></div>
+
+      <!-- 2セット目（無限ループ用） -->
+      <div class="slide-item"><img src="photo3.jpg" alt="ギャラリー1"></div>
+      <div class="slide-item"><img src="photo4.jpg" alt="ギャラリー2"></div>
+      <div class="slide-item"><img src="photo5.jpg" alt="ギャラリー3"></div>
+      <div class="slide-item"><img src="photo6.jpg" alt="ギャラリー4"></div>
+      <div class="slide-item"><img src="photo7.jpg" alt="ギャラリー5"></div>
+      <div class="slide-item"><img src="photo8.jpg" alt="ギャラリー6"></div>
+      <div class="slide-item"><img src="photo9.jpg" alt="ギャラリー7"></div>
+      <div class="slide-item"><img src="photo10.jpg" alt="ギャラリー8"></div>
+      <div class="slide-item"><img src="photo11.jpg" alt="ギャラリー9"></div>
+      <div class="slide-item"><img src="photo12.jpg" alt="ギャラリー10"></div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       下段：中央コピー①固定 ＋ 両脇の写真スクロール
+  ======================================== -->
+  <section class="parallax-section">
+    <div class="side-column left-col">
+      <div class="side-photo"><img src="photo15.jpg" alt="左写真1"></div>
+      <div class="side-photo"><img src="photo16.jpg" alt="左写真2"></div>
+      <div class="side-photo"><img src="photo17.jpg" alt="左写真3"></div>
+      <div class="side-photo"><img src="photo99.jpg" alt="左写真4"></div>
+      <div class="side-photo"><img src="photo98.jpg" alt="左写真5"></div>
+    </div>
+
+    <div class="sticky-center">
+      <h2>時間が育てる、愛おしい日常。</h2>
+      <p>
+        撮った瞬間だけでなく、歳月を重ねるほどに<br>
+        価値が深まっていくのが写真の魅力です。<br>
+        10年後、アルバムを開いたあなたの心に、<br>
+        あの日と変わらない温もりが灯るような一枚を。<br>
+        <br>
+        飾らない等身大の美しさを大切にしながら、<br>
+        今のあなたらしさを丁寧に写し取ることで、<br>
+        ずっと愛せる「心地よい定番」をお届けします。<br>
+        <br>
+        何気ない今日の記録が、いつかあなたの<br>
+        小さなお守りになりますように。<br>
+        <br>
+      </p>
+      <a href="contact.html" class="copy-contact-link">お問い合わせはこちら &rarr;</a>
+    </div>
+
+    <div class="side-column right-col">
+      <div class="side-photo"><img src="photo18.jpg" alt="右写真1"></div>
+      <div class="side-photo"><img src="photo19.jpg" alt="右写真2"></div>
+      <div class="side-photo"><img src="photo20.jpg" alt="右写真3"></div>
+      <div class="side-photo"><img src="photo21.jpg" alt="右写真4"></div>
+      <div class="side-photo"><img src="photo22.jpg" alt="右写真5"></div>
+    </div>
+  </section>
+
+ <!-- ========================================
+       フッター（YouTube・X・Instagramリンク付き）
+  ======================================== -->
+  <footer class="site-footer">
+    <p class="footer-shop-name">鈴木写真機店<span>since 2000</span></p>
+    <p>〒000-0000 〇〇県〇〇市〇〇町1-1-1</p>
+    <p>月〜金 9:00 - 18:00 / 土・祝 9:00 - 18:00（日曜・第一土曜定休）</p>
+    <a href="contact.html" class="footer-contact-link">お問い合わせはこちら &rarr;</a>
+
+    <!-- YouTubeサムネイル動画枠 ＋ X・Instagram -->
+    <div class="footer-media-area">
+           <!-- クリックすると指定のYouTube動画へ飛ぶサムネイル枠 -->
+      <a href="https://www.youtube.com/watch?v=n4ZEz49JiAo" target="_blank" rel="noopener noreferrer" class="footer-youtube-box">
+        <div class="footer-youtube-frame">
+          <!-- YouTubeのサムネイル画像を自動取得して表示 -->
+          <img src="https://youtube.com" alt="CAFE BAR in nakanosakaue 映像サムネイル">
+          <!-- 中央の再生アイコン（YouTube風） -->
+          <span class="play-icon" aria-hidden="true">▶</span>
+        </div>
+        <div class="footer-youtube-caption">
+          <span class="footer-youtube-badge">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            YouTube
+          </span>
+          <span>CAFE BAR in nakanosakaue</span>
+        </div>
+      </a>
+
+
+      <div class="footer-sns">
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>X</span>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- スクロールアニメーション用JavaScript -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const photos = document.querySelectorAll(".side-photo");
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target); // 一度表示されたら監視を終了
+          }
+        });
+      }, {
+        threshold: 0.15 // 写真が15%ほど画面に入ったらアニメーション開始
+      });
+
+      photos.forEach((photo) => observer.observe(photo));
+    });
+  </script>
+
+
+</body>
+</html>
