@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鈴木写真機店</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      background-color: #fcfcfc;
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    }
+
+    .hero-container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background-color: #fcfcfc;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: photoFocusAndZoom 12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes photoFocusAndZoom {
+      0% {
+        opacity: 0;
+        filter: blur(14px);
+        transform: scale(1.18);
+      }
+      18% {
+        opacity: 1;
+        filter: blur(0px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1.0);
+      }
+    }
+
+    .site-title {
+      margin: 0;
+      line-height: 1;
+    }
+
+    .logo-box {
+      position: absolute;
+      top: 40px;
+      left: 40px;
+      width: 180px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      z-index: 100;
+      transition: background-color 0.3s, opacity 0.3s;
+    }
+
+    .logo-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .nav-menu {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 100;
+    }
+
+    .nav-item {
+      width: 180px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #555353;
+      font-size: 22px;
+      text-decoration: none;
+      transition: background-color 0.3s, opacity 0.3s;
+    }
+
+    .nav-item:hover,
+    .logo-box:hover {
+      background-color: #ffffff;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 600px) {
+      .logo-box {
+        top: 20px;
+        left: 20px;
+        width: 120px;
+        padding: 6px;
+      }
+      .nav-menu {
+        top: 20px;
+        right: 20px;
+        gap: 12px;
+      }
+      .nav-item {
+        width: 120px;
+        height: 45px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero-container">
+    <img src="a.jpg" alt="鈴木写真機店 メインビジュアル" class="hero-photo">
+
+    <h1 class="site-title">
+      <a href="top.html" class="logo-box" aria-label="鈴木写真機店">
+        <svg viewBox="0 0 260 175" width="180" height="121" xmlns="http://w3.org">
+          <g transform="translate(130, 52)" fill="none" stroke="#333333" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="0" cy="0" r="38" />
+            <circle cx="0" cy="0" r="32" />
+            <line x1="-11" y1="-30" x2="18" y2="-13" />
+            <line x1="21" y1="-24" x2="18" y2="10" />
+            <line x1="32" y1="6" x2="0" y2="22" />
+            <line x1="11" y1="30" x2="-18" y2="13" />
+            <line x1="-21" y1="24" x2="-18" y2="-10" />
+            <line x1="-32" y1="-6" x2="0" y2="-22" />
+          </g>
+          <text x="130" y="132" text-anchor="middle" fill="#333333" font-family="'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif" font-size="25" font-weight="600" letter-spacing="4">
+            鈴木写真機店
+          </text>
+          <text x="130" y="156" text-anchor="middle" fill="#555555" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="500" letter-spacing="3.5">
+            SUZUKI CAMERA
+          </text>
+        </svg>
+      </a>
+    </h1>
+
+    <nav class="nav-menu">
+      <a href="about.html" class="nav-item">ABOUT</a>
+      <a href="Service.html" class="nav-item">SERVICE</a>
+      <a href="contact.html" class="nav-item">CONTACT</a>
+    </nav>
+  </div>
+
+</body>
+</html>
